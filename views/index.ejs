@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homepage</title>
+  <link rel="stylesheet" href="/styles/styles.css">
+</head>
+
+<body>
+  <% if (user) { %>
+    <h1>Welcome <%= user.name %>
+    </h1>
+    <header>
+      <h2>Current Folder: <%= folder.name %>
+      </h2>
+    </header>
+    <hr />
+    <h2>Folders</h2>
+    <ul>
+      <% if (folder.children ) { %>
+        <% folder.children.forEach((folder)=> { %>
+          <li>
+            <a href="folder/<%= folder.id %>">
+              <%= folder.name %>
+            </a>
+          </li>
+          <% }) %>
+            <% }else{ %>
+              <li>No folders</li>
+              <% } %>
+    </ul>
+    <hr />
+    <h2>Create a folder</h2>
+    <form action="/folder/<%= folder.id %>" method="post">
+      <input type="text" name="name" />
+      <button type="submit">Create</button>
+    </form>
+    <hr />
+    <h2>Upload a file</h2>
+    <form action="/file/<%= folder.id %>" method="post" enctype="multipart/form-data">
+      <input type="file" name="file" />
+      <button type="submit">Upload</button>
+    </form>
+    <hr />
+    <h2>Files</h2>
+    <ul>
+      <% if (folder.files) { %>
+        <% folder.files.forEach((file)=> { %>
+          <li>
+            <a href="file/<%= file.id %>">
+              <%= file.name %>
+            </a>
+          </li>
+          <% }) %>
+            <% }else{ %>
+              <li>No files</li>
+              <% } %>
+    </ul>
+    <hr />
+    <a href="/logout">Logout</a>
+    <% } else { %>
+      <h1>Welcome to the Homepage</h1>
+      <a href="/login">Already have an account? Login</a>
+      <hr />
+      <a href="/register">Don't have an account? Register</a>
+      <% } %>
+</body>
+
+</html>

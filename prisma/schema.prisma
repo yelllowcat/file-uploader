@@ -1,0 +1,58 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model session {
+  id        String   @id
+  sid       String   @unique
+  data      String   @db.Text
+  expiresAt DateTime
+}
+
+model User {
+  id       Int      @id @default(autoincrement())
+  email    String   @unique
+  name     String
+  password String   @default("cat")
+  folders  Folder[]
+  files    File[]
+}
+
+model Folder {
+  id       Int     @id @default(autoincrement())
+  name     String
+  authorId Int
+  author   User    @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent   Folder? @relation("FolderHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  parentId Int?
+
+  children Folder[] @relation("FolderHierarchy")
+
+  files File[]
+}
+
+model File {
+  id        Int      @id @default(autoincrement())
+  name      String
+  url       String
+  publicId     String   @default("")
+  resourceType String   @default("raw")
+  mimeType     String @default("application/octet-stream")
+  size      Float
+  createdAt DateTime @default(now())
+  authorId  Int
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  folderId  Int
+  folder    Folder   @relation(fields: [folderId], references: [id], onDelete: Cascade)
+}

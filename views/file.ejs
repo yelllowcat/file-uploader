@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>
+            <%= file.name %>
+        </h1>
+        <a href="<%= file.downloadUrl %>">Download</a>
+        <form action="/file/<%= file.id %>?_method=DELETE" method="POST">
+            <button type="submit">Delete</button>
+        </form>
+    </header>
+    <hr />
+    <h2>File Details</h2>
+    <p>
+        Name: <%= file.name %>
+    </p>
+    <p>
+        Size: <%= (file.size / 1024).toFixed(2) %> kb
+    </p>
+    <p>
+        Created At: <%= file.createdAt %>
+    </p>
+
+    <hr />
+    <a href="/folder/<%= file.folderId %>">Back to Folder</a>
+    <a href="/">Back to Home</a>
+</body>
+
+</html>

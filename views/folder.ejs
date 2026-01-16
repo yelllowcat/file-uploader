@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folder</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+
+<body>
+    <h1>Folder</h1>
+
+    <header>
+        <% if (isEditing) { %>
+            <form action="/folder/<%= folder.id %>/rename" method="POST" class="rename-form">
+                <input type="text" name="name" value="<%= folder.name %>" autofocus>
+                <button type="submit">Save</button>
+                <a href="/folder/<%= folder.id %>">Cancel</a>
+            </form>
+            <% } else { %>
+                <h2>
+                    <%= folder.name %>
+                </h2>
+                <a href="/folder/<%= folder.id %>?edit=true" class="edit-link">Edit</a>
+                <% } %>
+                    <form action="/folder/<%= folder.id %>?_method=DELETE" method="POST" class="delete">
+                        <button type="submit">Delete Folder</button>
+                    </form>
+    </header>
+    <hr>
+    <header>
+        <h2>Folders</h2>
+    </header>
+    <ul>
+        <% if (folder.children && folder.children.length> 0) { %>
+
+            <% folder.children.forEach((child)=> { %>
+                <li>
+                    <header>
+                        <h2>
+                            <a href="/folder/<%= child.id %>">
+                                <%= child.name %>
+                            </a>
+                        </h2>
+                        <form action="/folder/<%= child.id %>?_method=DELETE" method="POST" class="delete">
+                            <button type="submit">Delete Folder</button>
+                        </form>
+                    </header>
+                </li>
+                <% }) %>
+
+                    <% } else { %>
+                        <li>No folders in this folder</li>
+                        <% } %>
+    </ul>
+    <hr>
+    <header>
+        <h2>Create Folder</h2>
+        <form action="/folder/<%= folder.id %>" method="post">
+            <input type="text" name="name" />
+            <button type="submit">Create</button>
+        </form>
+    </header>
+
+    <hr />
+    <header>
+        <h2>Files</h2>
+        <form action="/file/<%= folder.id %>">
+            <input type="file" name="file" />
+            <button type="submit">Upload</button>
+        </form>
+    </header>
+    <ul>
+        <% if (folder.files && folder.files.length> 0) { %>
+            <% folder.files.forEach((file)=> { %>
+                <li>
+                    <header>
+                        <h2>
+                            <a href="/file/<%= file.id %>">
+                                <%= file.name %>
+                            </a>
+                        </h2>
+                        <form action="/file/<%= file.id %>?_method=DELETE" method="POST">
+                            <button type="submit">Delete File</button>
+                        </form>
+                    </header>
+                </li>
+                <% }) %>
+                    <% } else { %>
+                        <li>No files in this folder</li>
+                        <% } %>
+    </ul>
+    <hr>
+    <h2>Upload File</h2>
+    <form action="/file/<%= folder.id %>" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" />
+        <button type="submit">Upload</button>
+    </form>
+    <hr />
+    <a href="/">Back to home</a>
+</body>
+
+</html>

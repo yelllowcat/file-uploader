@@ -1,0 +1,39 @@
+* {
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+}
+
+button {
+    padding: 10px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #0172AD;
+    color: white;
+    border: none;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+body {
+    background-color: #13171f;
+}
+
+header {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    color: #000000;
+}
+
+input:focus {
+    outline: none;
+}
